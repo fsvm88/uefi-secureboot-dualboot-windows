@@ -45,9 +45,22 @@ Based on / follows the same approach as
 
 ## Usage
 
+By default the generated certificates use the Common Name `<your name>` —
+**change this** before running, either by editing `KEY_OWNER` at the top of
+the script or by passing it as an environment variable:
+
+```sh
+sudo KEY_OWNER="Jane Doe" ./generate_uefi_secureboot_dualboot_lists.sh
+```
+
+or simply:
+
 ```sh
 sudo ./generate_uefi_secureboot_dualboot_lists.sh
 ```
+
+(using whatever `KEY_OWNER` is set to in your environment, or the
+`<your name>` placeholder if unset).
 
 Generated files are written under `/etc/efikeys`, with the firmware-ready
 copies placed in `/etc/efikeys/for_bios/`:

@@ -3,6 +3,12 @@
 # AS DOCUMENTED AT
 # https://wiki.gentoo.org/wiki/User:Sakaki/Sakaki%27s_EFI_Install_Guide/Configuring_Secure_Boot
 
+# CHANGE ME: identify the CN (Common Name) used for your Secure Boot keys.
+# This is embedded in the generated certificates and is only used to tell
+# your keys apart in tools like `efi-readvar` / `KeyTool` - it can be
+# anything you like (e.g. your name, hostname, or a label).
+KEY_OWNER="${KEY_OWNER:-<your name>}"
+
 BASEFOLDER=/etc/efikeys
 mkdir -p "$BASEFOLDER/for_bios"
 pushd "$BASEFOLDER" || exit 3
@@ -62,9 +68,9 @@ for x in PK KEK db dbx; do
 done
 
 ########### Generate new keys
-genkeys PK "ska's platform key"
-genkeys KEK "ska's key-exchange-key"
-genkeys db "ska's kernel-signing key"
+genkeys PK "${KEY_OWNER}'s platform key"
+genkeys KEK "${KEY_OWNER}'s key-exchange-key"
+genkeys db "${KEY_OWNER}'s kernel-signing key"
 chmod -v 0400 ./*.key
 
 
