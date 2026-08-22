@@ -1,0 +1,9 @@
+# Secure Boot key material and generated EFI signature lists
+# (these are only ever generated under /etc/efikeys by the script,
+# but ignored here defensively in case they're ever generated locally)
+*.key
+*.crt
+*.cert
+*.esl
+*.auth
+for_bios/
